@@ -30,6 +30,7 @@ function renderVisibleSettingsSection() {
   }
   if (settingsOpen && active && active.dataset.tab === "games") {
     updateGameDetectionStatus();
+    if (typeof refreshCoachMatches === "function") refreshCoachMatches();
   }
   if (settingsOpen && active?.dataset.tab === "support") loadSupportMetadata();
 }

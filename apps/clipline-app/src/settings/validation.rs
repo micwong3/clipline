@@ -56,6 +56,7 @@ impl AppSettings {
             return Err("Choose between one and four combo decoders.".into());
         }
         clipline_lol::bindings::validate_overrides(&self.league.combo_overrides)?;
+        self.coach.validate()?;
         self.validate_playback_sources()?;
         validate_range(
             "microphone volume",

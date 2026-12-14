@@ -4,6 +4,19 @@
 > **`ddoc.md` is the single source of truth** for product/architecture decisions. This file is
 > the bridge: where the project stands, how it's built, what bit us, and what's next.
 
+## Checkpoint (2026-12-14) Coach phase 1: event clip bundles
+
+Personal fork only (`coach` branch). After a League full-session recording finishes,
+Clipline writes `coach/` next to that session: `source-events.json`, `match.json`, and
+one `clips/<id>.mp4` plus `clips/<id>.bundle.json` per selected moment. Settings → Games
+toggles kills, deaths, assists, multikills, and objective participation. Defaults are
+kills, deaths, and multikills, with 15s before and 8s after, merging overlaps.
+Multikills and inhibitor takedowns are kept for this pass even though the review sidecar
+drops them. Replay-buffer-only mode is not clipped: the buffer does not keep the match.
+HUD-confirmed casts are included when combo analysis has already stored them; otherwise
+the bundle says `not_analyzed` and still includes `league_inputs`. Rebuild on the Games
+tab re-cuts with the saved toggles.
+
 ## Checkpoint (2026-12-13) Nightly 1.1.3 published
 
 - [Nightly 1.1.3](https://github.com/Clipline-CC/clipline/releases/tag/nightly) shipped at 23:45 UTC.

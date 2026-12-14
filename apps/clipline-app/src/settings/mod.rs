@@ -37,6 +37,7 @@ pub use games::{
     MAX_INSTALLED_GITHUB_PLUGINS,
 };
 pub use hotkey::{is_global_shortcut_hotkey, normalize_hotkey, parse_hotkey};
+pub use clipline_coach::CoachSettings;
 pub use league::LeagueModeSettings;
 pub use osu::OsuApiSettings;
 pub use persistence::{
@@ -153,6 +154,9 @@ pub struct AppSettings {
     /// League game-type recording gate; defaults to record everything.
     #[serde(default)]
     pub league: LeagueModeSettings,
+    /// Post-game League coach clips. Missing from older settings files.
+    #[serde(default)]
+    pub coach: CoachSettings,
 }
 
 fn default_enabled() -> bool {
@@ -207,6 +211,7 @@ impl Default for AppSettings {
             cloud: CloudSettings::default(),
             osu: OsuApiSettings::default(),
             league: LeagueModeSettings::default(),
+            coach: CoachSettings::default(),
         }
     }
 }

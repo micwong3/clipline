@@ -98,6 +98,8 @@ mod recycle;
 #[cfg(windows)]
 mod poster;
 #[cfg(windows)]
+mod coach;
+#[cfg(windows)]
 mod service;
 #[cfg(any(windows, test))]
 mod time_format;

@@ -208,6 +208,10 @@ pub(super) fn finish_full_session_recording(
                 0.0
             };
             let mut clip = ctx.marker_log.clip_markers(summary.start_s, summary.end_s);
+            // Taken before the review filter so multikills and inhibitor
+            // takedowns, which are not written into the sidecar, still reach
+            // the coach folder.
+            let coach_markers = clip.markers.clone();
             clip.markers.retain(|m| is_review_event(&m.event));
             clip.player_summary = ctx.player_summary.cloned();
             clip.audio_tracks = ctx.audio_tracks.to_vec();
@@ -236,6 +240,22 @@ pub(super) fn finish_full_session_recording(
                 }
                 write_clip_markers_sidecar(ctx.events, &mut clip, &recording.final_path)
             };
+            if seconds > 0.0 {
+                let league_game = ctx.opts.active_game.as_ref().is_some_and(|game| {
+                    game.identity.session_game_id() == "league_of_legends"
+                }) || coach_markers.iter().any(|marker| {
+                    marker.event.game_id == clipline_events::GameId::LeagueOfLegends
+                });
+                crate::coach::schedule_full_session(crate::coach::FullSessionFinished {
+                    video: recording.final_path.clone(),
+                    duration_s: seconds,
+                    markers: coach_markers,
+                    league_inputs: clip.league_inputs.clone(),
+                    player_summary: clip.player_summary.clone(),
+                    audio_tracks: clip.audio_tracks.clone(),
+                    league_game,
+                });
+            }
             Some(emit_saved_clip(
                 ctx.events,
                 ctx.clips_dir,

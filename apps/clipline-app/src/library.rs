@@ -63,6 +63,16 @@ mod combo_export;
 #[path = "library/casts.rs"]
 mod casts;
 pub(crate) use casts::*;
+
+/// Re-export kept beside the glob so coach code can name it without depending
+/// on which visibility the glob re-export picks up.
+pub(crate) fn coach_confirmed_casts(
+    clip: &std::path::Path,
+    markers: &clipline_events::ClipMarkers,
+) -> Option<Vec<clipline_events::LeagueInput>> {
+    casts::confirmed_casts(clip, markers)
+}
+
 #[path = "library/audio_sidecars.rs"]
 mod audio_sidecars;
 #[path = "library/audio_publish.rs"]

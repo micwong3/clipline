@@ -737,6 +737,58 @@
                 </div>
               </div>
             </div>
+            <div class="setting-row" data-settings-key="coach.enabled">
+              <div class="setting-info">
+                <strong>Coach clips</strong>
+                <span>After a full-session League recording finishes, cut one clip per selected moment into that session's coach folder. A replay buffer only keeps the last few minutes, so it is not used.</span>
+              </div>
+              <label class="check-line">
+                <input id="set-coach-enabled" type="checkbox" checked />
+                <span>Create coach clips</span>
+              </label>
+            </div>
+            <div class="setting-row" data-settings-key="coach.clip_kills coach.clip_deaths coach.clip_assists coach.clip_multikills coach.clip_objectives">
+              <div class="setting-info">
+                <strong>Moments</strong>
+                <span>Objectives are dragon, baron, herald, turret, and inhibitor moments the local player took part in. Overlapping windows become one clip.</span>
+              </div>
+              <div>
+                <label class="check-line"><input id="set-coach-kills" type="checkbox" checked /> <span>Kills</span></label>
+                <label class="check-line"><input id="set-coach-deaths" type="checkbox" checked /> <span>Deaths</span></label>
+                <label class="check-line"><input id="set-coach-assists" type="checkbox" /> <span>Assists</span></label>
+                <label class="check-line"><input id="set-coach-multikills" type="checkbox" checked /> <span>Multikills</span></label>
+                <label class="check-line"><input id="set-coach-objectives" type="checkbox" /> <span>Objectives</span></label>
+              </div>
+            </div>
+            <div class="setting-row" data-settings-key="coach.pre_roll_s">
+              <div class="setting-info">
+                <strong>Seconds before</strong>
+                <span>How much footage to keep before each moment. Default is 15.</span>
+              </div>
+              <input id="set-coach-pre" type="number" min="0" max="120" step="1" value="15" />
+            </div>
+            <div class="setting-row" data-settings-key="coach.post_roll_s">
+              <div class="setting-info">
+                <strong>Seconds after</strong>
+                <span>How much footage to keep after each moment. Default is 8.</span>
+              </div>
+              <input id="set-coach-post" type="number" min="0" max="120" step="1" value="8" />
+            </div>
+            <div class="setting-row" data-settings-key="coach.merge_gap_s">
+              <div class="setting-info">
+                <strong>Merge gap</strong>
+                <span>Extra seconds between windows that still count as one clip. 0 merges only overlaps.</span>
+              </div>
+              <input id="set-coach-gap" type="number" min="0" max="60" step="1" value="0" />
+            </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <strong>Generated clips</strong>
+                <span id="coach-status">After a full-session League recording, coach clips show up here. Rebuild uses the saved settings.</span>
+              </div>
+              <button id="coach-refresh" type="button">Refresh</button>
+            </div>
+            <div id="coach-match-list"></div>
           </div>
 
           <div class="settings-section" id="settings-panel-recording" data-section="recording" role="tabpanel" aria-labelledby="settings-tab-recording" hidden>
@@ -1628,6 +1680,7 @@
   <script src="settings-capture.js"></script>
   <script src="settings-ffmpeg-games.js"></script>
   <script src="settings-game-plugins.js"></script>
+  <script src="settings-coach.js"></script>
   <script src="settings-dev-plugins.js"></script>
   <script src="library.js"></script>
   <script src="library-cards.js"></script>

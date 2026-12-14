@@ -659,7 +659,13 @@ fn run(
                         session.match_ended();
                         league_queue = None;
                     }
-                    if is_review_event(&event) {
+                    // Multikills and inhibitor takedowns are not review markers.
+                    // Keep them on the in-memory log so the coach pass can see
+                    // them; sidecar writers still drop anything that is not a
+                    // review event.
+                    if is_review_event(&event)
+                        || clipline_coach::is_supplemental_coach_event(event.kind)
+                    {
                         marker_log.push(event);
                     }
                 }

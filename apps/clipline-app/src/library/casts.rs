@@ -102,6 +102,19 @@ fn candidates(inputs: &[LeagueInput], profile: Profile) -> Vec<u32> {
     (0..=end.min(86400 / BLOCK - 1)).filter(|&b| has_candidates(inputs, b, profile)).collect()
 }
 
+/// HUD-confirmed casts already stored for this clip, if analysis has run.
+///
+/// `None` means no checkpoint blocks exist yet. An empty `Some` means analysis
+/// ran and confirmed nothing.
+pub(crate) fn confirmed_casts(clip: &Path, markers: &ClipMarkers) -> Option<Vec<LeagueInput>> {
+    let blocks = stored_casts(clip, markers);
+    if blocks.is_empty() {
+        None
+    } else {
+        Some(blocks.into_values().flat_map(|analysis| analysis.casts).collect())
+    }
+}
+
 pub(super) fn stored_casts(clip: &Path, markers: &ClipMarkers) -> ComboBlocks {
     let inputs = &markers.league_inputs;
     if validate_inputs(inputs).is_err() { return ComboBlocks::new(); }

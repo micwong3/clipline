@@ -19,6 +19,20 @@ const LEAGUE_MODE_RECORD_LABELS = [
   ["record_unknown", "Unknown (client lookup failed)"],
 ];
 
+function defaultCoachSettings() {
+  return {
+    enabled: true,
+    clip_kills: true,
+    clip_deaths: true,
+    clip_assists: false,
+    clip_multikills: true,
+    clip_objectives: false,
+    pre_roll_s: 15,
+    post_roll_s: 8,
+    merge_gap_s: 0,
+  };
+}
+
 function defaultLeagueModeSettings() {
   return {
     record_ranked_solo_duo: true,
@@ -261,6 +275,7 @@ function fillSettings(s) {
   const cloud = { ...defaultCloudSettings(), ...(s.cloud || {}) };
   const osu = { ...defaultOsuApiSettings(), ...(s.osu || {}) };
   const league = { ...defaultLeagueModeSettings(), ...(s.league || {}) };
+  const coach = { ...defaultCoachSettings(), ...(s.coach || {}) };
   const replay = Math.min(120, Math.max(5, Number(s.replay_window_s) || 60));
   cloud.uploads = { ...(cloud.uploads || {}) };
   gamePluginSettings = normalizeGamePluginSettingsMap(games.plugins || {});
@@ -273,6 +288,7 @@ function fillSettings(s) {
     cloud,
     osu,
     league,
+    coach,
     games: {
       ...games,
       plugins: { ...gamePluginSettings },
@@ -280,6 +296,7 @@ function fillSettings(s) {
     },
   };
   leagueModeSettings = { ...league };
+  if (typeof fillCoachSettings === "function") fillCoachSettings(coach);
   if (typeof LeagueCombo !== "undefined") LeagueCombo.setCorner(league.combo_corner);
   settingsDraft = cloneSettings(currentSettings);
   const display = primaryDisplay();
@@ -490,6 +507,9 @@ function readSettings() {
     cloud: readCloudSettings(),
     osu: readOsuApiSettings(),
     league: { ...leagueModeSettings },
+    coach: typeof readCoachSettings === "function"
+      ? readCoachSettings()
+      : { ...defaultCoachSettings(), ...(currentSettings?.coach || {}) },
   };
 }
 

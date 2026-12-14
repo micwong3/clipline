@@ -6,6 +6,7 @@ members = [
     "crates/clipline-buffer",
     "crates/clipline-storage",
     "crates/clipline-capture",
+    "crates/clipline-coach",
     "crates/clipline-mp4",
     "crates/clipline-plugin-protocol",
     "crates/clipline-plugin-runtime",

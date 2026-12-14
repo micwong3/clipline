@@ -13,6 +13,7 @@ jiff = "1"
 # system webview libraries. Non-Windows targets get a stub main.
 [target.'cfg(windows)'.dependencies]
 clipline-capture = { path = "../../crates/clipline-capture" }
+clipline-coach = { path = "../../crates/clipline-coach" }
 clipline-events = { path = "../../crates/clipline-events" }
 clipline-plugin-host = { path = "../../crates/clipline-plugin-host" }
 clipline-plugin-protocol = { path = "../../crates/clipline-plugin-protocol" }

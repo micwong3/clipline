@@ -794,6 +794,7 @@ dependencies = [
  "bytes",
  "clipline-capture",
  "clipline-cloud-api",
+ "clipline-coach",
  "clipline-events",
  "clipline-lol",
  "clipline-mp4",
@@ -881,6 +882,17 @@ dependencies = [
  "jiff",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "clipline-coach"
+version = "0.1.0"
+dependencies = [
+ "clipline-events",
+ "clipline-test-utils",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
